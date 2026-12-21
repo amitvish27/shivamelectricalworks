@@ -4,18 +4,43 @@ import Image from "next/image";
 import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import company from "@/data/company.json";
 import DirectRfqForm from "@/components/rfq/DirectRfqForm";
+import JsonLd from "@/components/seo/JsonLd";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import {
+  createPageMetadata,
+  getBreadcrumbSchema,
+  getContactSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Contact Commercial Desk & RFQ",
   description:
-    "Initiate project RFQs, request site assessments, or discuss control panel fabrication directly with our engineering team.",
-};
+    "Initiate HT/LT project RFQs, request site assessments, or discuss custom control panel fabrication directly with Shivam Electrical Works in MIDC Ambernath East.",
+  path: "/contact/",
+  keywords: [
+    "electrical contractor contact Mumbai",
+    "electrical RFQ Maharashtra",
+    "Shivam Electrical Works phone number",
+    "Ambernath MIDC electrical contractor",
+    "control panel quotation",
+  ],
+});
 
 export default function ContactPage() {
   return (
     <div>
+      <JsonLd
+        data={[
+          getContactSchema(),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact & RFQ", path: "/contact/" },
+          ]),
+        ]}
+      />
       <section className="bg-primary text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Contact & RFQ" }]} />
           <div className="font-mono text-xs text-amber-400 uppercase tracking-wider">
             Direct Commercial Desk
           </div>
@@ -53,7 +78,12 @@ export default function ContactPage() {
                 <h2>Mobile &amp; WhatsApp Desk</h2>
               </div>
               <p className="font-mono text-lg font-bold text-primary mt-2">
-                {company.contact.phoneDisplay}
+                <a
+                  href={`tel:+${company.contact.whatsappNumber}`}
+                  className="hover:text-copper-dark transition-colors"
+                >
+                  {company.contact.phoneDisplay}
+                </a>
               </p>
               <p className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5" />
@@ -76,10 +106,24 @@ export default function ContactPage() {
                 <h2>Official Commercial Emails</h2>
               </div>
               <div className="mt-2 space-y-1 text-sm font-mono text-primary">
-                <div>{company.contact.email}</div>
+                <div>
+                  <a
+                    href={`mailto:${company.contact.email}`}
+                    className="hover:text-copper-dark underline transition-colors"
+                  >
+                    {company.contact.email}
+                  </a>
+                </div>
                 {company.contact.salesEmail &&
                   company.contact.salesEmail !== company.contact.email && (
-                    <div>{company.contact.salesEmail}</div>
+                    <div>
+                      <a
+                        href={`mailto:${company.contact.salesEmail}`}
+                        className="hover:text-copper-dark underline transition-colors"
+                      >
+                        {company.contact.salesEmail}
+                      </a>
+                    </div>
                   )}
               </div>
             </div>

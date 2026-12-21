@@ -5,6 +5,7 @@ import { Plus, Search, Check } from "lucide-react";
 import catalogData from "@/data/catalog.json";
 import { useBoqCart } from "@/context/BoqCartContext";
 import SpecBuilder from "@/components/rfq/SpecBuilder";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function ServicesPage() {
   const { items: cartItems, addItem, openCart } = useBoqCart();
@@ -29,6 +30,7 @@ export default function ServicesPage() {
     <div>
       <section className="bg-primary text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Services & Panels" }]} />
           <div className="font-mono text-xs text-amber-400 uppercase tracking-wider">
             Interactive Engineering Catalog
           </div>
@@ -74,6 +76,7 @@ export default function ServicesPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search panels, HT, DG, earthing..."
+                aria-label="Search engineering services and control panels"
                 className="w-full pl-9 pr-3 py-2 rounded-md border border-slate-300 bg-white text-sm text-primary focus:outline-none focus:border-copper"
               />
             </div>
@@ -86,7 +89,8 @@ export default function ServicesPage() {
               return (
                 <div
                   key={item.id}
-                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between shadow-sm hover:border-copper transition-colors"
+                  id={item.id}
+                  className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between shadow-sm hover:border-copper transition-colors scroll-mt-24"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">

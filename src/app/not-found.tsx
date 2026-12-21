@@ -1,8 +1,18 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Home, Phone, Wrench } from "lucide-react";
+import { Home, Phone, Wrench } from "lucide-react";
 import company from "@/data/company.json";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: `The requested page could not be found on ${company.name}.`,
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 
 export default function NotFound() {
   return (

@@ -19,9 +19,9 @@ export default function Footer() {
                 className="max-h-full max-w-full object-contain"
               />
             </div>
-            <h3 className="font-display font-bold text-white text-lg">
+            <p className="font-display font-bold text-white text-lg">
               {company.name}
-            </h3>
+            </p>
           </div>
           <p className="mt-3 text-sm text-slate-300 leading-relaxed">
             Government-licensed electrical contracting and engineering firm
@@ -35,10 +35,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div>
-          <h4 className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+        <nav aria-label="Footer navigation">
+          <p className="font-display font-semibold text-white text-sm uppercase tracking-wider">
             Navigation
-          </h4>
+          </p>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link href="/" className="hover:text-amber-400">Home</Link></li>
             <li><Link href="/about/" className="hover:text-amber-400">About Us &amp; Safety</Link></li>
@@ -49,12 +49,12 @@ export default function Footer() {
             <li><Link href="/privacy/" className="hover:text-amber-400">Privacy Policy</Link></li>
             <li><Link href="/terms/" className="hover:text-amber-400">Terms of Use</Link></li>
           </ul>
-        </div>
+        </nav>
 
         <div>
-          <h4 className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+          <p className="font-display font-semibold text-white text-sm uppercase tracking-wider">
             Core Capabilities
-          </h4>
+          </p>
           <ul className="mt-4 space-y-2 text-sm text-slate-300">
             <li>HT Substations &amp; Overhead Lines</li>
             <li>LT Transformers, Cabling &amp; Bus Ducts</li>
@@ -66,9 +66,9 @@ export default function Footer() {
         </div>
 
         <div>
-          <h4 className="font-display font-semibold text-white text-sm uppercase tracking-wider">
+          <p className="font-display font-semibold text-white text-sm uppercase tracking-wider">
             Commercial Desk
-          </h4>
+          </p>
           <ul className="mt-4 space-y-3 text-sm text-slate-300">
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
@@ -76,11 +76,21 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{company.contact.phoneDisplay}</span>
+              <a
+                href={`tel:+${company.contact.whatsappNumber}`}
+                className="hover:text-amber-400 transition-colors"
+              >
+                {company.contact.phoneDisplay}
+              </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>{company.contact.email}</span>
+              <a
+                href={`mailto:${company.contact.email}`}
+                className="hover:text-amber-400 transition-colors"
+              >
+                {company.contact.email}
+              </a>
             </li>
             <li className="flex items-center gap-2.5">
               <Clock className="w-4 h-4 text-amber-400 shrink-0" />
