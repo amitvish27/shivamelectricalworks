@@ -69,7 +69,7 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Primary navigation">
             {NAV_LINKS.map((link) => {
               const active =
                 link.href === "/"
@@ -93,7 +93,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <a
-              href={`tel:${company.contact.whatsappNumber}`}
+              href={`tel:+${company.contact.whatsappNumber}`}
               className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-200 hover:text-amber-400 transition-colors p-1.5 sm:p-0"
               aria-label="Call Direct Desk"
             >
@@ -137,7 +137,7 @@ export default function Navbar() {
             })}
             <div className="border-t border-surface/70 pt-2 mt-2">
               <a
-                href={`tel:${company.contact.whatsappNumber}`}
+                href={`tel:+${company.contact.whatsappNumber}`}
                 className="flex items-center gap-2 text-xs font-mono text-slate-300 hover:text-amber-400 px-3 py-2 transition-colors"
               >
                 <Phone className="w-3.5 h-3.5 text-amber-400" />

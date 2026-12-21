@@ -3,18 +3,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Lock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import company from "@/data/company.json";
+import JsonLd from "@/components/seo/JsonLd";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { createPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Privacy Policy | ${company.name}`,
+export const metadata: Metadata = createPageMetadata({
+  title: "Privacy Policy",
   description: `Privacy Policy and data practices for ${company.name} website, BOQ cart, and commercial RFQ inquiries.`,
-};
+  path: "/privacy/",
+});
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen bg-techgray">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy Policy", path: "/privacy/" },
+        ])}
+      />
       {/* Header Banner */}
       <section className="bg-primary text-white py-14 border-b border-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors mb-4"
@@ -38,7 +49,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 shadow-sm space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <div>
             <p>
@@ -214,7 +225,7 @@ export default function PrivacyPolicyPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
 import galleryData from "@/data/gallery.json";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function GalleryPage() {
   const [category, setCategory] = useState("All");
@@ -31,6 +32,7 @@ export default function GalleryPage() {
     <div>
       <section className="bg-primary text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Project Gallery" }]} />
           <div className="font-mono text-xs text-amber-400 uppercase tracking-wider">
             Site &amp; Panel Portfolio
           </div>
@@ -71,9 +73,10 @@ export default function GalleryPage() {
               >
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={`${item.title} — ${item.location} (${item.category})`}
                   width={600}
                   height={350}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="w-full h-52 object-cover bg-primary group-hover:scale-[1.02] transition-transform"
                 />
                 <div className="p-4">

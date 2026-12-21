@@ -3,18 +3,43 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CheckCircle2, ShieldAlert, Wrench, Users } from "lucide-react";
 import company from "@/data/company.json";
+import JsonLd from "@/components/seo/JsonLd";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import {
+  createPageMetadata,
+  getAboutSchema,
+  getBreadcrumbSchema,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "About Us & Safety Credentials",
   description:
-    "Learn about Shivam Electrical Works, government-licensed electrical contracting team, leadership, testing instruments, and zero-compromise safety standards.",
-};
+    "Established in 2004 in MIDC Ambernath East, Shivam Electrical Works is a government-licensed electrical contractor with calibrated testing gear and strict PPE safety standards.",
+  path: "/about/",
+  keywords: [
+    "Shivam Electrical Works profile",
+    "government licensed electrical contractor Maharashtra",
+    "electrical contractor MIDC Ambernath",
+    "Subhashchandra Vishwakarma",
+    "CEI electrical safety compliance",
+  ],
+});
 
 export default function AboutPage() {
   return (
     <div>
+      <JsonLd
+        data={[
+          getAboutSchema(),
+          getBreadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "About Us", path: "/about/" },
+          ]),
+        ]}
+      />
       <section className="bg-primary text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "About Us" }]} />
           <div className="font-mono text-xs text-amber-400 uppercase tracking-wider">
             Corporate Profile &amp; Credentials
           </div>

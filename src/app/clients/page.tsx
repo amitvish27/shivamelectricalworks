@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import clientsData from "@/data/clients.json";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 
 export default function ClientsPage() {
   const [tab, setTab] = useState<"completed" | "ongoing">("completed");
@@ -16,6 +17,7 @@ export default function ClientsPage() {
     <div>
       <section className="bg-primary text-white py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Clients & Projects" }]} />
           <div className="font-mono text-xs text-amber-400 uppercase tracking-wider">
             Project Track Record
           </div>

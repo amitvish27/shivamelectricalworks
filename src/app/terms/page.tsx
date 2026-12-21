@@ -3,18 +3,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, FileText, Mail, MapPin, Phone, Scale, ShieldAlert } from "lucide-react";
 import company from "@/data/company.json";
+import JsonLd from "@/components/seo/JsonLd";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
+import { createPageMetadata, getBreadcrumbSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Terms of Use | ${company.name}`,
+export const metadata: Metadata = createPageMetadata({
+  title: "Terms of Use",
   description: `Terms of use and non-binding commercial quotation terms for ${company.name} website.`,
-};
+  path: "/terms/",
+});
 
 export default function TermsPage() {
   return (
     <div className="min-h-screen bg-techgray">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Terms of Use", path: "/terms/" },
+        ])}
+      />
       {/* Header Banner */}
       <section className="bg-primary text-white py-14 border-b border-surface">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: "Terms of Use" }]} />
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors mb-4"
@@ -38,7 +49,7 @@ export default function TermsPage() {
       </section>
 
       {/* Main Content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-10 shadow-sm space-y-8 text-slate-700 leading-relaxed text-sm sm:text-base">
           <div>
             <p>
@@ -178,7 +189,7 @@ export default function TermsPage() {
             </div>
           </section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

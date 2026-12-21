@@ -1,10 +1,35 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, CheckCircle2, MessageCircle, ShieldCheck, Compass, Target } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, MessageCircle, ShieldCheck, Compass, Target } from "lucide-react";
 import company from "@/data/company.json";
 import clientsData from "@/data/clients.json";
 import galleryData from "@/data/gallery.json";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  HOME_FAQS,
+  createPageMetadata,
+  getFaqSchema,
+} from "@/lib/seo";
+
+export const metadata: Metadata = createPageMetadata({
+  title: `${company.name} | Turnkey HT/LT Electrical Contracting & Panels`,
+  absoluteTitle: true,
+  description:
+    "Government-licensed electrical contractor delivering turnkey HT/LT substations, custom PCC/MCC/APFC/VFD/AMF control panels, DG sets, and statutory clearances across Mumbai, Thane, Navi Mumbai, and Pan-India.",
+  path: "/",
+  keywords: [
+    "Shivam Electrical Works",
+    "HT LT electrical contractor",
+    "electrical contractor Mumbai",
+    "electrical contractor Thane",
+    "electrical contractor Ambernath MIDC",
+    "PCC MCC APFC panel manufacturer",
+    "HT substation erection",
+    "Chief Electrical Inspectorate approval",
+  ],
+});
 
 const CAPABILITY_CARDS = [
   { title: "HT Works & Substations", desc: "Indoor/outdoor substations, pole structures, RMUs, metering cubicles, and Inspectorate approvals." },
@@ -18,6 +43,7 @@ const CAPABILITY_CARDS = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={getFaqSchema(HOME_FAQS)} />
       {/* Hero Section: Company Value Prop (Left) + Mission & Vision Highlight Card (Right) */}
       <section className="bg-primary text-white relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -304,9 +330,10 @@ export default function HomePage() {
               >
                 <Image
                   src={g.image}
-                  alt={g.title}
+                  alt={`${g.title} — ${g.location} (${g.category})`}
                   width={600}
                   height={300}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="w-full h-48 object-cover bg-primary"
                 />
                 <div className="p-4">
@@ -364,6 +391,34 @@ export default function HomePage() {
                 </div>
                 <div className="text-xs text-slate-500 mt-0.5">{c.sector}</div>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering & RFQ FAQ */}
+      <section className="bg-techgray py-16 border-t border-slate-200" aria-labelledby="faq-heading">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="font-mono text-xs font-semibold text-copper-dark uppercase tracking-wider">
+            Technical &amp; Commercial Answers
+          </div>
+          <h2 id="faq-heading" className="font-display font-bold text-3xl text-primary mt-1 mb-8">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-3">
+            {HOME_FAQS.map((faq) => (
+              <details
+                key={faq.question}
+                className="group bg-white border border-slate-200 rounded-xl px-5 py-4 shadow-sm"
+              >
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-4 font-display font-bold text-base text-primary">
+                  <span>{faq.question}</span>
+                  <ChevronDown className="w-4 h-4 text-copper-dark shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="text-sm text-slate-600 mt-3 leading-relaxed border-t border-slate-100 pt-3">
+                  {faq.answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>
