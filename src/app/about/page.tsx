@@ -56,16 +56,31 @@ export default function AboutPage() {
                 Govt. Licensed
               </span>
             </div>
-            <div className="font-mono text-xs font-semibold text-copper-dark uppercase">
-              Leadership Desk
+            <div className="flex items-center gap-4">
+              {company.about.director.image && (
+                <div className="w-20 h-24 sm:w-24 sm:h-28 rounded-lg overflow-hidden border border-slate-300 bg-white shadow-sm shrink-0">
+                  <Image
+                    src={company.about.director.image}
+                    alt={`${company.about.director.name} — ${company.about.director.designation}`}
+                    width={454}
+                    height={600}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              )}
+              <div>
+                <div className="font-mono text-xs font-semibold text-copper-dark uppercase">
+                  Leadership Desk
+                </div>
+                <h3 className="font-display font-bold text-xl text-primary mt-1">
+                  {company.about.director.name}
+                </h3>
+                <div className="text-sm font-medium text-surface">
+                  {company.about.director.designation}
+                </div>
+              </div>
             </div>
-            <h3 className="font-display font-bold text-xl text-primary mt-1">
-              {company.about.director.name}
-            </h3>
-            <div className="text-sm font-medium text-surface">
-              {company.about.director.designation}
-            </div>
-            <p className="text-sm text-slate-700 mt-3 leading-relaxed">
+            <p className="text-sm text-slate-700 mt-4 leading-relaxed">
               {company.about.director.bio}
             </p>
             <div className="mt-5 pt-4 border-t border-slate-300 font-mono text-xs text-primary space-y-1">

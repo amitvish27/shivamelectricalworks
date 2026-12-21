@@ -169,13 +169,31 @@ export default function HomePage() {
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          <div className="lg:col-span-5 bg-techgray border border-slate-200 rounded-xl p-6 space-y-3">
-            <div className="font-mono text-xs font-semibold text-copper-dark uppercase">
-              Leadership &amp; Licensing
+          <div className="lg:col-span-5 bg-techgray border border-slate-200 rounded-xl p-6 space-y-4">
+            <div className="flex items-center gap-4">
+              {company.about.director.image && (
+                <div className="w-16 h-20 sm:w-20 sm:h-24 rounded-lg overflow-hidden border border-slate-300 bg-white shadow-sm shrink-0">
+                  <Image
+                    src={company.about.director.image}
+                    alt={`${company.about.director.name} — ${company.about.director.designation}`}
+                    width={454}
+                    height={600}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              )}
+              <div>
+                <div className="font-mono text-xs font-semibold text-copper-dark uppercase">
+                  Leadership &amp; Licensing
+                </div>
+                <h3 className="font-display font-bold text-xl text-primary mt-1">
+                  {company.about.director.name}
+                </h3>
+                <div className="text-xs font-medium text-surface">
+                  {company.about.director.designation}
+                </div>
+              </div>
             </div>
-            <h3 className="font-display font-bold text-xl text-primary">
-              {company.about.director.name}
-            </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {company.about.director.bio}
             </p>
