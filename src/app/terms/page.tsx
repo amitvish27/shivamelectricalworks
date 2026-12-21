@@ -157,7 +157,7 @@ export default function TermsPage() {
                 {company.name}
               </div>
               <div className="text-xs font-mono text-copper-dark">
-                License: {company.licenseClass} • GSTIN: {company.gstin}
+                {company.licenseClass ? `License: ${company.licenseClass} • ` : ""}GSTIN: {company.gstin}
               </div>
               <div className="text-sm text-slate-600 space-y-2 pt-1 border-t border-slate-200">
                 <div className="flex items-start gap-2">

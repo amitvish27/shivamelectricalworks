@@ -77,14 +77,21 @@ export default function ContactPage() {
               </div>
               <div className="mt-2 space-y-1 text-sm font-mono text-primary">
                 <div>{company.contact.email}</div>
-                <div>{company.contact.salesEmail}</div>
+                {company.contact.salesEmail &&
+                  company.contact.salesEmail !== company.contact.email && (
+                    <div>{company.contact.salesEmail}</div>
+                  )}
               </div>
             </div>
 
             <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
               <div className="flex items-center gap-3 text-surface font-display font-bold text-lg">
                 <MapPin className="w-5 h-5 text-copper-dark" />
-                <h2>Office &amp; Fabrication Unit</h2>
+                <h2>
+                  {company.contact.workshopAddress
+                    ? "Office & Fabrication Unit"
+                    : "Registered Office"}
+                </h2>
               </div>
               <div className="mt-2.5 space-y-3 text-sm text-slate-600">
                 <div>
@@ -93,12 +100,14 @@ export default function ContactPage() {
                   </strong>
                   {company.contact.registeredOffice}
                 </div>
-                <div>
-                  <strong className="text-primary block text-xs font-mono uppercase">
-                    Workshop / Panel Unit
-                  </strong>
-                  {company.contact.workshopAddress}
-                </div>
+                {company.contact.workshopAddress && (
+                  <div>
+                    <strong className="text-primary block text-xs font-mono uppercase">
+                      Workshop / Panel Unit
+                    </strong>
+                    {company.contact.workshopAddress}
+                  </div>
+                )}
               </div>
             </div>
           </div>
