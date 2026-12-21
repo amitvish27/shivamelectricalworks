@@ -3,9 +3,9 @@
   "shortName": "Shivam Electrical Works",
   "tagline": "Industrial, Commercial & Residential Electrical Contracting",
   "domain": "shivamelectricalworks.com",
-  "foundingYear": "[Founding Year]",
-  "yearsExperience": "[XX]+",
-  "licenseClass": "[License Class / License No.]",
+  "foundingYear": "2004",
+  "yearsExperience": "22+",
+  "licenseClass": "",
   "gstin": "27AERPV6344M2ZG",
   "turnaroundHours": "24",
   "serviceHubs": [
@@ -18,18 +18,18 @@
   "contact": {
     "phoneDisplay": "+91 89762 81114",
     "whatsappNumber": "918976281114",
-    "email": "shivamelectricalworks01@gmail.com",
-    "salesEmail": "[EMAIL_ADDRESS]",
+    "email": "mail@shivamelectricalworks.com",
+    "salesEmail": "",
     "workingHours": "Mon \u2013 Sat: 9:00 AM \u2013 7:00 PM",
-    "registeredOffice": "Sai Sahara HSG SOC, Tata Power Line, B. R. Nagar, Thane, MH 400612",
-    "workshopAddress": "[ADDRESS]"
+    "registeredOffice": "306, Majesty B2, Vishwajeet Pink City, MIDC Ambernath East",
+    "workshopAddress": ""
   },
   "hero": {
     "headline": "Turnkey HT/LT Electrical Contracting & Engineered Power Distribution",
     "subheadline": "Delivering reliable substations, custom control panels, industrial electrification, and statutory Electrical Inspectorate clearances for industrial, commercial, and residential projects across Pan-India.",
     "trustMetrics": [
       {
-        "value": "[XX]+ Years",
+        "value": "22+ Years",
         "label": "Industrial & Commercial Execution"
       },
       {
@@ -47,15 +47,15 @@
     ]
   },
   "about": {
-    "snapshot": "Established in [Founding Year] and headquartered in Thane, Maharashtra, Shivam Electrical Works is a government-licensed electrical contracting and engineering firm delivering turnkey HT/LT installations, custom-fabricated control panels, and compliant power distribution systems. Backed by dedicated project engineers, supervisors, and certified technicians, we manage every stage\u2014from load planning and equipment supply to erection, testing, commissioning, and statutory utility approvals\u2014on schedule and without compromising workplace safety.",
+    "snapshot": "Established in 2004 and headquartered in MIDC Ambernath East, Maharashtra, Shivam Electrical Works is a government-licensed electrical contracting and engineering firm delivering turnkey HT/LT installations, custom-fabricated control panels, and compliant power distribution systems. Backed by dedicated project engineers, supervisors, and certified technicians, we manage every stage\u2014from load planning and equipment supply to erection, testing, commissioning, and statutory utility approvals\u2014on schedule and without compromising workplace safety.",
     "fullStory": [
-      "Shivam Electrical Works was founded in [Founding Year] with a clear engineering focus: delivering dependable, code-compliant electrical infrastructure that keeps factories, commercial complexes, hospitals, and residential developments running safely. Operating from our registered office in Thane, Maharashtra under Electrical Contractor License [License No.], we execute projects ranging from high-tension substations and overhead transmission lines to custom LT distribution panels, captive DG installations, and specialized earthing and protection networks.",
+      "Shivam Electrical Works was founded in 2004 with a clear engineering focus: delivering dependable, code-compliant electrical infrastructure that keeps factories, commercial complexes, offices, and industrial developments running safely. Operating from our registered office in MIDC Ambernath East, Maharashtra as a government-licensed electrical contractor, we execute projects ranging from high-tension substations and overhead transmission lines to custom LT distribution panels, captive DG installations, and specialized earthing and protection networks.",
       "Beyond site execution, our technical liaisoning team handles end-to-end coordination with state electricity supply utilities and the Chief Electrical Inspectorate\u2014securing service line clearances, statutory safety certificates, and timely power release so our clients face zero regulatory bottlenecks. Whether executing a greenfield industrial plant or attending an urgent breakdown, our team brings structured site planning, calibrated in-house testing equipment, and full accountability from mobilization to handover."
     ],
     "director": {
       "name": "Subhashchandra Vishwakarma",
       "designation": "Proprietor",
-      "bio": "Subhashchandra Vishwakarma brings [XX] years of hands-on experience in industrial and commercial electrical projects, business development, and utility compliance. Having led complex power distribution and turnkey electrification assignments across [Key Sectors], they lead Shivam Electrical Works with a focus on engineering discipline, transparent execution, and long-term client trust."
+      "bio": "Subhashchandra Vishwakarma brings 22+ years of hands-on experience in industrial and commercial electrical projects, business development, and utility compliance. Having led complex power distribution and turnkey electrification assignments across industrial, commercial, offices, complete interiors, MIDC industrial zones, and substations, they lead Shivam Electrical Works with a focus on engineering discipline, transparent execution, and long-term client trust."
     },
     "vision": "To be a preferred electrical engineering and turnkey contracting partner across industrial, commercial, and infrastructure sectors by combining field-proven expertise with modern power distribution, automation, and safety practices.",
     "mission": [
@@ -88,35 +88,31 @@
     "teamStrength": [
       {
         "role": "Project Managers",
-        "count": "[0X]"
+        "count": "02"
       },
       {
-        "role": "Site Engineers",
-        "count": "[0X]"
+        "role": "Electrical Engineers",
+        "count": "02"
       },
       {
         "role": "Site Supervisors",
-        "count": "[0X]"
+        "count": "04"
       },
       {
-        "role": "Site Storekeepers",
-        "count": "[0X]"
+        "role": "Electricians",
+        "count": "12"
       },
       {
-        "role": "Licensed Technicians",
-        "count": "[XX]"
+        "role": "Panel Fabricators",
+        "count": "07"
       },
       {
-        "role": "Skilled Electricians & Workers",
-        "count": "[XX]"
+        "role": "Welders",
+        "count": "03"
       },
       {
-        "role": "HT/LT Cable Jointers",
-        "count": "[0X]"
-      },
-      {
-        "role": "Panel Fabricators & Fitters",
-        "count": "[0X]"
+        "role": "Helpers",
+        "count": "15"
       }
     ],
     "testingEquipment": [

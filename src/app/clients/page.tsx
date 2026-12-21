@@ -55,13 +55,19 @@ export default function ClientsPage() {
                   className="bg-techgray border border-slate-200 rounded-xl p-4 text-center flex flex-col items-center"
                 >
                   <div className="w-full h-16 bg-white border border-slate-100 rounded-lg px-4 py-2.5 flex items-center justify-center mb-3">
-                    <Image
-                      src={c.logo}
-                      alt={`${c.name} logo`}
-                      width={140}
-                      height={48}
-                      className="max-h-11 w-auto max-w-full object-contain"
-                    />
+                    {c.logo ? (
+                      <Image
+                        src={c.logo}
+                        alt={`${c.name} logo`}
+                        width={140}
+                        height={48}
+                        className="max-h-11 w-auto max-w-full object-contain"
+                      />
+                    ) : (
+                      <span className="font-display font-extrabold text-base tracking-wider text-primary uppercase">
+                        {c.badge ?? c.name}
+                      </span>
+                    )}
                   </div>
                   <div className="font-display font-bold text-sm text-primary">
                     {c.name}

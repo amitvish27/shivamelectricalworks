@@ -69,9 +69,13 @@ export default function AboutPage() {
               {company.about.director.bio}
             </p>
             <div className="mt-5 pt-4 border-t border-slate-300 font-mono text-xs text-primary space-y-1">
-              <div>License: {company.licenseClass}</div>
+              {company.licenseClass && <div>License: {company.licenseClass}</div>}
               <div>GSTIN: {company.gstin}</div>
-              <div>Established: {company.foundingYear}</div>
+              <div>
+                {company.foundingYear
+                  ? `Established: ${company.foundingYear}`
+                  : `Experience: ${company.yearsExperience} Years`}
+              </div>
             </div>
           </div>
         </div>

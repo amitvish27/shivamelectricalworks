@@ -1,13 +1,13 @@
 {
   "intro": "Over the years, Shivam Electrical Works has delivered dependable electrical installations for small-scale industries, large manufacturing plants, commercial complexes, housing colonies, hospitals, hospitality venues, and public-sector facilities\u2014completing every assignment within stipulated timelines.",
   "industries": [
+    "Industrial & MIDC Plants",
+    "Commercial Towers & Offices",
+    "Complete Interior Electrification",
+    "Substations & Power Utilities",
     "Manufacturing & Process Plants",
     "Pharmaceuticals & Healthcare",
-    "Steel & Heavy Engineering",
-    "Commercial Towers & Retail Malls",
-    "Residential High-Rises & Townships",
-    "Hospitality & IT Parks",
-    "Public Utilities & Infrastructure"
+    "Retail Malls, Hospitality & IT Parks"
   ],
   "logoPlaceholders": [
     {
@@ -51,38 +51,54 @@
       "logo": "/images/clients/big-bazaar.svg"
     },
     {
-      "name": "Reliance MIDC",
+      "name": "Reliance",
       "sector": "Industrial & Manufacturing",
       "logo": "/images/clients/reliance.svg"
+    },
+    {
+      "name": "MIDC",
+      "sector": "Industrial Parks & Infrastructure",
+      "badge": "MIDC"
+    },
+    {
+      "name": "PowerGrid Corporation of India",
+      "sector": "Power Transmission & Substations",
+      "badge": "POWERGRID"
     }
   ],
   "completedProjects": [
     {
       "sr": "01",
-      "client": "Reliance MIDC",
-      "scope": "Main LT PCC & Switchgear Panel, 40 kVAR APFC Bank & Deep Borewell Earthing",
-      "location": "MIDC, Maharashtra"
+      "client": "Reliance",
+      "scope": "Main LT PCC & Switchgear Panel, 40 kVAR APFC Bank & Industrial Distribution",
+      "location": "Maharashtra"
     },
     {
       "sr": "02",
+      "client": "MIDC",
+      "scope": "HT/LT Power Distribution Infrastructure & Deep Borewell Earthing",
+      "location": "MIDC, Maharashtra"
+    },
+    {
+      "sr": "03",
       "client": "Raymond",
       "scope": "Showroom Turnkey Electrification, Illuminated Signage & Display Lighting",
       "location": "Mumbai / Thane"
     },
     {
-      "sr": "03",
+      "sr": "04",
       "client": "Park Avenue",
       "scope": "Retail Fit-Out, Backlit Fascia Signage, Linear & Track Lighting",
       "location": "Mumbai / Thane"
     },
     {
-      "sr": "04",
+      "sr": "05",
       "client": "Big Bazaar",
       "scope": "Legrand Power/Lighting/UPS DBs, Multi-Meter Board & Perforated Cable Trays",
       "location": "Mumbai / Navi Mumbai"
     },
     {
-      "sr": "05",
+      "sr": "06",
       "client": "Godrej",
       "scope": "ATS Changeover Panel, 3-Phase RYB Busbar MCCB Assembly & MS Conduit Routing",
       "location": "Mumbai / Maharashtra"
@@ -91,21 +107,9 @@
   "ongoingProjects": [
     {
       "sr": "01",
-      "client": "[Ongoing Client 01]",
-      "scope": "[HT/LT Turnkey Infrastructure & Inspectorate Approvals]",
-      "location": "[Site Location]"
-    },
-    {
-      "sr": "02",
-      "client": "[Ongoing Client 02]",
-      "scope": "[MCC/VFD Control Panels & Industrial Cabling]",
-      "location": "[Site Location]"
-    },
-    {
-      "sr": "03",
-      "client": "[Ongoing Client 03]",
-      "scope": "[DG Installation, Earthing & Lightning Protection]",
-      "location": "[Site Location]"
+      "client": "PowerGrid Corporation of India",
+      "scope": "Substation & HT/LT Turnkey Infrastructure, Control Panels & Testing",
+      "location": "Maharashtra"
     }
   ]
 }

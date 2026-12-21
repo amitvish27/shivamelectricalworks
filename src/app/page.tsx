@@ -24,7 +24,10 @@ export default function HomePage() {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 bg-surface border border-copper/40 rounded-full px-3.5 py-1 text-xs font-mono text-amber-400">
               <ShieldCheck className="w-4 h-4" />
-              <span>Government Licensed Electrical Contractor • {company.licenseClass}</span>
+              <span>
+                Government Licensed Electrical Contractor
+                {company.licenseClass ? ` • ${company.licenseClass}` : ""}
+              </span>
             </div>
 
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl leading-tight tracking-tight">
@@ -93,7 +96,9 @@ export default function HomePage() {
                 </div>
                 <div className="text-right">
                   <div className="font-mono text-xs font-bold text-amber-400">
-                    EST. {company.foundingYear}
+                    {company.foundingYear
+                      ? `EST. ${company.foundingYear}`
+                      : `${company.yearsExperience} YEARS`}
                   </div>
                   <div className="text-[11px] text-slate-300">
                     Govt. Licensed Contractor
@@ -126,7 +131,9 @@ export default function HomePage() {
 
               <div className="mt-5 pt-4 border-t border-slate-700 flex items-center justify-between text-xs">
                 <span className="font-mono text-slate-400">
-                  EST. {company.foundingYear}
+                  {company.foundingYear
+                    ? `Serving Since ${company.foundingYear}`
+                    : `${company.yearsExperience} YRS EXP.`}
                 </span>
                 <Link
                   href="/about/"
@@ -320,13 +327,19 @@ export default function HomePage() {
                 className="bg-techgray border border-slate-200 rounded-lg p-4 text-center flex flex-col items-center"
               >
                 <div className="w-full h-14 bg-white border border-slate-100 rounded-md px-3 py-2 flex items-center justify-center mb-2.5">
-                  <Image
-                    src={c.logo}
-                    alt={`${c.name} logo`}
-                    width={130}
-                    height={44}
-                    className="max-h-10 w-auto max-w-full object-contain"
-                  />
+                  {c.logo ? (
+                    <Image
+                      src={c.logo}
+                      alt={`${c.name} logo`}
+                      width={130}
+                      height={44}
+                      className="max-h-10 w-auto max-w-full object-contain"
+                    />
+                  ) : (
+                    <span className="font-display font-extrabold text-sm tracking-wider text-primary uppercase">
+                      {c.badge ?? c.name}
+                    </span>
+                  )}
                 </div>
                 <div className="font-display font-bold text-sm text-surface">
                   {c.name}

@@ -30,7 +30,7 @@ export default function Footer() {
             {company.serviceHubs.join(", ")}.
           </p>
           <div className="mt-4 text-xs font-mono text-amber-400 space-y-1">
-            <div>License: {company.licenseClass}</div>
+            {company.licenseClass && <div>License: {company.licenseClass}</div>}
             <div>GSTIN: {company.gstin}</div>
           </div>
         </div>
